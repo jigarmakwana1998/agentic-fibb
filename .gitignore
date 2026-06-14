@@ -1,0 +1,14 @@
+# .gitignore for agentic-fibb repository
+
+# Python virtual environment files
+venv/
+env/
+
+# Byte-compiled / optimized files
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
