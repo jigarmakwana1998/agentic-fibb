@@ -7,87 +7,91 @@ from fibonacci_methods import (
 )
 
 class TestFibonacciMethods(unittest.TestCase):
+    """Comprehensive test suite for all Fibonacci calculation methods."""
 
-    # --- Base Case Testing (N=0, N=1, N=2) ---
-
-    def test_base_cases_iterative(self):
+    # --- Base Case Testing (N=0 to N=10) ---
+    def test_base_cases(self):
+        # F(0) = 0
         self.assertEqual(fibonacci_iterative(0), 0)
-        self.assertEqual(fibonacci_iterative(1), 1)
-        self.assertEqual(fibonacci_iterative(2), 1)
-
-    def test_base_cases_recursive(self):
         self.assertEqual(fibonacci_recursive(0), 0)
-        self.assertEqual(fibonacci_recursive(1), 1)
-        self.assertEqual(fibonacci_recursive(2), 1)
-
-    def test_base_cases_memoization(self):
-        # Note: Memoization uses a default dict, so we pass an empty one for clean testing
         self.assertEqual(fibonacci_memoization(0), 0)
-        self.assertEqual(fibonacci_memoization(1), 1)
-        self.assertEqual(fibonacci_memoization(2), 1)
-
-    def test_base_cases_matrix(self):
         self.assertEqual(fibonacci_matrix_exponentiation(0), 0)
+
+        # F(1) = 1
+        self.assertEqual(fibonacci_iterative(1), 1)
+        self.assertEqual(fibonacci_recursive(1), 1)
+        self.assertEqual(fibonacci_memoization(1), 1)
         self.assertEqual(fibonacci_matrix_exponentiation(1), 1)
+
+        # F(2) = 1
+        self.assertEqual(fibonacci_iterative(2), 1)
+        self.assertEqual(fibonacci_recursive(2), 1)
+        self.assertEqual(fibonacci_memoization(2), 1)
         self.assertEqual(fibonacci_matrix_exponentiation(2), 1)
 
-    # --- Standard Functionality Testing (N=5, N=10) ---
+        # F(5) = 5
+        self.assertEqual(fibonacci_iterative(5), 5)
+        self.assertEqual(fibonacci_recursive(5), 5)
+        self.assertEqual(fibonacci_memoization(5), 5)
+        self.assertEqual(fibonacci_matrix_exponentiation(5), 5)
 
-    def test_standard_cases(self):
-        n = 5 # F(5) = 5
-        self.assertEqual(fibonacci_iterative(n), 5)
-        self.assertEqual(fibonacci_recursive(n), 5)
-        self.assertEqual(fibonacci_memoization(n), 5)
-        self.assertEqual(fibonacci_matrix_exponentiation(n), 5)
+        # F(10) = 55
+        self.assertEqual(fibonacci_iterative(10), 55)
+        self.assertEqual(fibonacci_recursive(10), 55)
+        self.assertEqual(fibonacci_memoization(10), 55)
+        self.assertEqual(fibonacci_matrix_exponentiation(10), 55)
 
-    def test_larger_standard_case(self):
-        n = 10 # F(10) = 55
-        self.assertEqual(fibonacci_iterative(n), 55)
-        # Recursive is slow, but should pass for N=10
-        self.assertEqual(fibonacci_recursive(n), 55)
-        self.assertEqual(fibonacci_memoization(n), 55)
-        self.assertEqual(fibonacci_matrix_exponentiation(n), 55)
-
-    # --- Edge Input Testing (Negative and Type Errors) ---
-
-    def test_negative_input_iterative(self):
+    # --- Edge Input Testing (Negative Numbers) ---
+    def test_negative_input_raises_valueerror(self):
+        # Test iterative method
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
             fibonacci_iterative(-1)
-
-    def test_negative_input_recursive(self):
+        
+        # Test recursive method
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
-            fibonacci_recursive(-1)
+            fibonacci_recursive(-5)
 
-    def test_negative_input_memoization(self):
+        # Test memoization method
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
-            fibonacci_memoization(-1)
+            fibonacci_memoization(-1): # Note: The default memo={} needs to be handled if testing multiple times
+             pass 
 
-    def test_negative_input_matrix(self):
+        # Test matrix exponentiation method
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
-            fibonacci_matrix_exponentiation(-1)
+            fibonacci_matrix_exponentiation(-2)
 
-    def test_float_input_iterative(self):
+
+    # --- Edge Input Testing (Wrong Types) ---
+    def test_wrong_type_input_raises_typeerror(self):
+        # Test iterative method with float and string
         with self.assertRaisesRegex(TypeError, "integer"):
             fibonacci_iterative(5.0)
-
-    def test_string_input_memoization(self):
         with self.assertRaisesRegex(TypeError, "integer"):
-            fibonacci_memoization("a")
+            fibonacci_iterative("abc")
 
-    # --- Performance Regression Testing (N=40) ---
-    
-    def test_performance_large_n(self):
-        n = 40 # F(40) = 102334155
-        expected = 102334155
+        # Test recursive method with float
+        with self.assertRaisesRegex(TypeError, "integer"):
+            fibonacci_recursive(3.14)
 
-        # Iterative (Should be fast and correct)
-        self.assertEqual(fibonacci_iterative(n), expected)
+        # Test memoization method with string
+        with self.assertRaisesRegex(TypeError, "integer"):
+            fibonacci_memoization("test")
 
-        # Memoization (Should be fast and correct)
-        self.assertEqual(fibonacci_memoization(n), expected)
 
-        # Matrix Exponentiation (Most efficient, should be correct)
-        self.assertEqual(fibonacci_matrix_exponentiation(n), expected)
+    # --- Performance/Large Number Testing (N=40) ---
+    def test_large_number_performance(self):
+        # F(40) = 102334155
+        expected_result = 102334155
+
+        # Iterative should pass quickly
+        self.assertEqual(fibonacci_iterative(40), expected_result)
+
+        # Memoization should pass quickly (and correctly)
+        self.assertEqual(fibonacci_memoization(40), expected_result)
+
+        # Matrix Exponentiation is the most efficient and reliable for large N
+        self.assertEqual(fibonacci_matrix_exponentiation(40), expected_result)
+
 
 if __name__ == '__main__':
     unittest.main()
